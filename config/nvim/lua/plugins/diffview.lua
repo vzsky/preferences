@@ -7,11 +7,17 @@ return {
       vim.cmd.DiffviewOpen()
     end, { desc = "Open Diffview", })
 
-    vim.keymap.set("n", "<leader>dc", function()
+    vim.keymap.set("n", "<leader>ds", function()
       local n = vim.fn.input("HEAD~")
       if n == "" then n = "1" end
       vim.cmd("DiffviewOpen HEAD~" .. n)
-    end, { desc = "Open Diffview HEAD~n" })
+    end, { desc = "Open Diffview since HEAD~n" })
+
+    vim.keymap.set("n", "<leader>dc", function()
+      local n = vim.fn.input("HEAD~")
+      if n == "" then n = "1" end
+      vim.cmd("DiffviewOpen HEAD~" .. n .. "^!")
+    end, { desc = "Open Diffview for commit HEAD~n" })
 
     vim.keymap.set("n", "<leader>du", function()
       local base = vim.fn.system("git merge-base @{upstream} HEAD"):gsub("%s+$", "")
@@ -33,6 +39,7 @@ return {
           { "n", "<leader>df", vim.cmd.DiffviewClose, { desc = "Close Diffview" } },
           { "n", "<leader>dc", vim.cmd.DiffviewClose, { desc = "Close Diffview" } },
           { "n", "<leader>du", vim.cmd.DiffviewClose, { desc = "Close Diffview" } },
+          { "n", "<leader>ds", vim.cmd.DiffviewClose, { desc = "Close Diffview" } },
           { "n", "<leader>gf", function ()
             actions.goto_file_edit()
             vim.cmd 'tabclose #'
@@ -56,6 +63,7 @@ return {
           { "n", "<leader>df", vim.cmd.DiffviewClose, { desc = "Close Diffview" } },
           { "n", "<leader>dc", vim.cmd.DiffviewClose, { desc = "Close Diffview" } },
           { "n", "<leader>du", vim.cmd.DiffviewClose, { desc = "Close Diffview" } },
+          { "n", "<leader>ds", vim.cmd.DiffviewClose, { desc = "Close Diffview" } },
           { "n", "<leader>gf", function ()
             actions.goto_file_edit()
             vim.cmd 'tabclose #'
